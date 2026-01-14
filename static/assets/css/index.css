@@ -1,0 +1,97 @@
+/* Modernized index page styles */
+
+:root{
+  --bg:#0f1724;
+  --accent:#7c5cff;
+  --muted:#9ca3af;
+  --card:#08101a;
+  --glass: rgba(255,255,255,0.04);
+}
+
+html,body{height:100%}
+
+body{
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: #e6eef8;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(199,177,255,0.12) 0%, transparent 18%),
+    radial-gradient(circle at 90% 85%, rgba(179,255,230,0.06) 0%, transparent 18%),
+    linear-gradient(180deg, #031026 0%, #071421 60%, #06101a 100%);
+  background-attachment: fixed;
+  background-size: cover;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Header / Navbar */
+.header{
+  background: transparent;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top:0;
+  z-index:1100;
+  padding:1rem 0;
+}
+.logo-text{font-weight:700;letter-spacing:0.4px;color:var(--accent);font-size:1.25rem}
+.navbar .nav-link{color:var(--muted);margin-right:0.5rem}
+.navbar .nav-link.active, .navbar .nav-link:hover{color:#ffffff}
+.btn-primary{background:var(--accent);border-color:transparent}
+.btn-primary:hover{filter:brightness(.95)}
+
+/* Hero */
+.hero{position:relative;padding:5rem 0 3rem;min-height:70vh;display:flex;align-items:center}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg, rgba(79,70,229,0.12), rgba(6,95,70,0.06));pointer-events:none}
+.hero .display-5{color:#fff;font-weight:700}
+.hero .lead{color:var(--muted)}
+.hero-illustration{max-width:420px;width:100%;filter:drop-shadow(0 10px 30px rgba(2,6,23,0.6))}
+
+/* Feature cards */
+.features-grid{margin-top:2rem}
+.icon-box.modern{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03);border-radius:12px}
+.icon-box.modern .icon{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--glass);color:var(--accent)}
+.icon-box.modern h5{color:#fff;font-weight:600}
+.icon-box.modern p{color:var(--muted)}
+.icon-box.modern:hover{transform:translateY(-6px);transition:transform .25s ease, box-shadow .25s ease;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+
+/* Utilities */
+.text-primary{color:var(--accent) !important}
+
+@media (max-width:767px){
+  .hero{padding:3rem 0}
+  .logo-text{font-size:1rem}
+  .hero-illustration{max-width:320px}
+}
+
+/* keep legacy selectors available */
+.sitename{display:none}
+
+/* Animated pastel background (subtle, slow) */
+@keyframes pastelShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body.animated-bg{
+  background-size: 200% 200%;
+  animation: pastelShift 30s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce){
+  body.animated-bg{ animation: none; }
+}
+
+/* Debug / visibility helper: stronger pastel for quick confirmation */
+.animated-bg--vivid{
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(199,177,255,0.30) 0%, transparent 14%),
+    radial-gradient(circle at 92% 86%, rgba(179,255,230,0.18) 0%, transparent 18%),
+    linear-gradient(180deg, #051331 0%, #071421 60%, #041018 100%);
+  background-size: 300% 300%;
+  animation: pastelShift 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .animated-bg--vivid{ animation: none; }
+}
